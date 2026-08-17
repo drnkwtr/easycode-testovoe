@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@source './**/*.vue';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
+
+    --color-severity-high: #b42318;
+    --color-severity-medium: #b54708;
+    --color-severity-low: #175cd3;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #f6f7f9;
+    color: #17191c;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
