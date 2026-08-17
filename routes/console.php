@@ -11,6 +11,7 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+// Джоба есть, но сам scheduler не заводил осознанно, на стенде нет необходимости в этом
 Schedule::job(new ScanDialogsJob())
     ->everyMinute()
     ->withoutOverlapping()
