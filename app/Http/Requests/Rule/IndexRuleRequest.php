@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Rule;
 
-use App\Core\DTO\Request\IndexRequestDTO;
 use App\Core\Http\Requests\AbstractRequest;
 use App\Core\Rules\PerPageRule;
 use App\Models\AnalysisRule;
@@ -24,5 +23,4 @@ class IndexRuleRequest extends AbstractRequest
             'perPage' => ['sometimes', 'integer', new PerPageRule()],
         ];
     }
-
 }

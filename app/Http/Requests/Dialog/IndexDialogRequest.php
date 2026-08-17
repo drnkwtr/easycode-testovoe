@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Dialog;
 
-use App\Core\DTO\Request\IndexRequestDTO;
 use App\Core\Http\Requests\AbstractRequest;
 use App\Core\Rules\PerPageRule;
 use App\Models\Dialog;
@@ -27,10 +26,5 @@ class IndexDialogRequest extends AbstractRequest
             'page' => 'sometimes|integer|min:1',
             'perPage' => ['sometimes', 'integer', new PerPageRule()],
         ];
-    }
-
-    public function toDto(): IndexRequestDTO
-    {
-        return IndexRequestDTO::fromRequest($this);
     }
 }

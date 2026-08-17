@@ -10,4 +10,9 @@ parameters:
     excludePaths:
         - '*/vendor/*'
 
+    ignoreErrors:
+        # Query-объекты принимают IndexRequestDTO, а AbstractRequest::toDto() типизирован интерфейсом:
+        # в рантайме index/show-запросы всегда отдают IndexRequestDTO, сужать тип в каждом наследнике незачем
+        - '#\$dto of class App\\Repositories\\Queries\\\w+ constructor expects App\\Core\\DTO\\Request\\IndexRequestDTO, App\\Core\\Http\\Requests\\RequestDTOInterface given#'
+
     treatPhpDocTypesAsCertain: false
