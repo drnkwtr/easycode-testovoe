@@ -16,7 +16,8 @@ final readonly class LoginAction
 {
     public function __construct(
         private UserRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function do(LoginDTO $dto): UserDTO
     {

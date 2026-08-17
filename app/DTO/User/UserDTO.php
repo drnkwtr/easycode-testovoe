@@ -16,10 +16,10 @@ final readonly class UserDTO extends AbstractModelDTO
         public string $email,
         public string $firstname,
         public string $lastname,
-        public ?string $avatar,
         public int $roleId,
         public ?RoleDTO $role = null,
-    ) {}
+    ) {
+    }
 
     public static function fromModel(Model $model): self
     {
@@ -29,7 +29,6 @@ final readonly class UserDTO extends AbstractModelDTO
             email: $model->getAttribute('email'),
             firstname: $model->getAttribute('firstname'),
             lastname: $model->getAttribute('lastname'),
-            avatar: $model->getAttribute('avatar'),
             roleId: $model->getAttribute('role_id'),
             role: $model->relationLoaded('role')
                 ? RoleDTO::fromModel($model->getRelation('role'))
@@ -45,7 +44,6 @@ final readonly class UserDTO extends AbstractModelDTO
             'email' => $this->email,
             'firstname' => $this->firstname,
             'lastname' => $this->lastname,
-            'avatar' => $this->avatar,
             'role' => $this->role?->map(),
         ];
     }

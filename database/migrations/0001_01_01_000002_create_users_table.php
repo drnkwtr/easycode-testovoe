@@ -6,19 +6,17 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table): void {
+        Schema::create('users', static function (Blueprint $table): void {
             $table->id();
-            $table->string('username')->unique();
-            $table->string('email')->unique();
-            $table->string('password');
-            $table->string('firstname');
-            $table->string('lastname');
-            $table->string('avatar')->nullable();
-            $table->foreignId('role_id')->constrained()->restrictOnDelete();
+            $table->string('username')->unique()->comment('Логин пользователя');
+            $table->string('email')->unique()->comment('E-mail');
+            $table->string('password')->comment('Пароль');
+            $table->string('firstname')->comment('Имя');
+            $table->string('lastname')->comment('Фамилия');
+            $table->foreignId('role_id')->comment('Роль пользователя')->constrained()->restrictOnDelete();
             $table->softDeletes();
             $table->timestamps();
         });

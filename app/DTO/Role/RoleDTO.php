@@ -13,7 +13,8 @@ final readonly class RoleDTO extends AbstractModelDTO
     public function __construct(
         public int $id,
         public string $name,
-    ) {}
+    ) {
+    }
 
     public static function fromModel(Model $model): self
     {

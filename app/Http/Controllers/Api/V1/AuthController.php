@@ -20,7 +20,8 @@ class AuthController extends ApiController
     public function __construct(
         private readonly LoginAction $loginAction,
         private readonly UserRepository $repository,
-    ) {}
+    ) {
+    }
 
     #[OA\Post(
         path: '/v1/auth/login',

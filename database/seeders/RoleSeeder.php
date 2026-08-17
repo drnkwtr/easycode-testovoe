@@ -12,7 +12,8 @@ class RoleSeeder extends Seeder
 {
     public function __construct(
         private readonly RoleRepository $repository,
-    ) {}
+    ) {
+    }
 
     public function run(): void
     {

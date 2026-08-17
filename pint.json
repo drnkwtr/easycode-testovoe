@@ -1,0 +1,10 @@
+{
+    "preset": "psr12",
+    "rules": {
+        "single_line_empty_body": false,
+        "binary_operator_spaces": {
+            "default": "single_space"
+        },
+        "declare_strict_types": true
+    }
+}

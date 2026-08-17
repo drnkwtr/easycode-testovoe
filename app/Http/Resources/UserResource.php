@@ -16,7 +16,6 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'email', type: 'string', format: 'email', example: 'ivanov@easycode.test'),
         new OA\Property(property: 'firstname', type: 'string', example: 'Иван'),
         new OA\Property(property: 'lastname', type: 'string', example: 'Иванов'),
-        new OA\Property(property: 'avatar', type: 'string', example: null, nullable: true),
         new OA\Property(
             property: 'role',
             properties: [
@@ -29,4 +28,6 @@ use OpenApi\Attributes as OA;
     ],
     type: 'object',
 )]
-class UserResource extends AbstractResource {}
+class UserResource extends AbstractResource
+{
+}

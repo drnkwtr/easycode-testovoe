@@ -16,7 +16,8 @@ class UserSeeder extends Seeder
     public function __construct(
         private readonly UserRepository $repository,
         private readonly RoleRepository $roles,
-    ) {}
+    ) {
+    }
 
     public function run(): void
     {
