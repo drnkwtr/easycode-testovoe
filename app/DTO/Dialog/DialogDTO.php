@@ -67,10 +67,6 @@ final readonly class DialogDTO extends AbstractModelDTO
             'last_message_at' => $this->lastMessageAt->toIso8601String(),
             'messages_count' => $this->messagesCount,
             'analyzed_at' => $this->analyzedAt?->toIso8601String(),
-            'manager' => $this->manager?->map(),
-            'client' => $this->client?->map(),
-            'messages' => $this->messages?->map(fn (MessageDTO $message) => $message->map())->all(),
-            'events' => $this->events?->map(fn (DialogEventDTO $event) => $event->map())->all(),
         ];
     }
 }

@@ -22,7 +22,7 @@ final readonly class DialogEventDTO extends AbstractModelDTO
         public string $title,
         public array $details,
         public Carbon $detectedAt,
-        public array $messageIds = [],
+        public ?array $messageIds = null,
     ) {
     }
 
@@ -30,7 +30,7 @@ final readonly class DialogEventDTO extends AbstractModelDTO
     {
         $messageIds = $model->relationLoaded('messages')
             ? $model->getRelation('messages')->map(fn (Message $message) => $message->getKey())->all()
-            : [];
+            : null;
 
         return new self(
             id: $model->getAttribute('id'),
@@ -58,7 +58,6 @@ final readonly class DialogEventDTO extends AbstractModelDTO
             'title' => $this->title,
             'details' => $this->details,
             'detected_at' => $this->detectedAt->toIso8601String(),
-            'message_ids' => $this->messageIds,
         ];
     }
 }

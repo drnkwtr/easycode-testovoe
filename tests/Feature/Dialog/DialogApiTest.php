@@ -111,7 +111,8 @@ class DialogApiTest extends TestCase
         $this->actingAs($this->manager)
             ->getJson('/api/v1/dialogs')
             ->assertOk()
-            ->assertJsonPath('data.0.messages', null);
+            ->assertJsonMissingPath('data.0.messages')
+            ->assertJsonMissingPath('data.0.client');
 
         $this->actingAs($this->manager)
             ->getJson('/api/v1/dialogs?include[]=messages&include[]=client')
@@ -137,6 +138,12 @@ class DialogApiTest extends TestCase
             ->assertJsonPath('events.0.rule_code', 'slow_response')
             ->assertJsonPath('events.0.severity', EventSeverityType::MEDIUM->value)
             ->assertJsonCount(2, 'events.0.message_ids');
+
+        $this->actingAs($this->manager)
+            ->getJson("/api/v1/dialogs/{$dialog->id}?include[]=events")
+            ->assertOk()
+            ->assertJsonCount(1, 'events')
+            ->assertJsonMissingPath('events.0.message_ids');
     }
 
     public function test_foreign_dialog_answers_404_not_403(): void

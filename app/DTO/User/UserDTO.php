@@ -44,7 +44,6 @@ final readonly class UserDTO extends AbstractModelDTO
             'email' => $this->email,
             'firstname' => $this->firstname,
             'lastname' => $this->lastname,
-            'role' => $this->role?->map(),
         ];
     }
 }

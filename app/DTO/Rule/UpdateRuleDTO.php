@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\DTO\Rule;
 
+use App\Core\DTO\Models\HasPartialUpdate;
 use App\Core\Http\Requests\RequestDTOInterface;
 use App\Core\Repositories\MappableInterface;
 use App\Types\EventSeverityType;
@@ -11,6 +12,8 @@ use Illuminate\Http\Request;
 
 final readonly class UpdateRuleDTO implements MappableInterface, RequestDTOInterface
 {
+    use HasPartialUpdate;
+
     public function __construct(
         public array $sentKeys,
         public ?string $name = null,
@@ -52,7 +55,7 @@ final readonly class UpdateRuleDTO implements MappableInterface, RequestDTOInter
 
     public function map(): array
     {
-        $attributes = [
+        $data = [
             'name' => $this->name,
             'description' => $this->description,
             'severity' => $this->severity?->value,
@@ -61,10 +64,6 @@ final readonly class UpdateRuleDTO implements MappableInterface, RequestDTOInter
             'sort_order' => $this->sortOrder,
         ];
 
-        return array_filter(
-            $attributes,
-            fn (string $key) => in_array($key, $this->sentKeys, true),
-            ARRAY_FILTER_USE_KEY,
-        );
+        return $this->filterByKeys($data, $this->sentKeys);
     }
 }

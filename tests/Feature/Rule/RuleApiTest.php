@@ -153,6 +153,18 @@ class RuleApiTest extends TestCase
             ->assertJsonPath('config.threshold_minutes', 30);
     }
 
+    public function test_explicit_null_clears_the_field(): void
+    {
+        $rule = $this->rule();
+        $this->assertNotNull($rule->description);
+
+        $this->actingAs($this->admin)
+            ->patchJson("/api/v1/rules/{$rule->id}", ['description' => null])
+            ->assertOk()
+            ->assertJsonPath('description', null)
+            ->assertJsonPath('name', $rule->name);
+    }
+
     public function test_update_normalizes_config_for_existing_handler(): void
     {
         $rule = $this->rule();
@@ -214,6 +226,7 @@ class RuleApiTest extends TestCase
         return app(AnalysisRuleRepository::class)->store([
             'code' => $code,
             'name' => 'Долгий ответ менеджера',
+            'description' => 'Ответ позже получаса',
             'handler' => SlowResponseRule::handler(),
             'severity' => EventSeverityType::MEDIUM,
             'is_enabled' => true,
