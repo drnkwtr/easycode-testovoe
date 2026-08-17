@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Rule;
+
+use App\Core\Http\Requests\AbstractRequest;
+use Illuminate\Contracts\Auth\Access\Gate;
+
+class DestroyRuleRequest extends AbstractRequest
+{
+    public function authorize(Gate $gate): bool
+    {
+        return $gate->allows('delete', $this->route('rule'));
+    }
+}

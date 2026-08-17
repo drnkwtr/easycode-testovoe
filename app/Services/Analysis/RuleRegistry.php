@@ -26,12 +26,17 @@ final readonly class RuleRegistry
         return isset($this->handlers[$handler]);
     }
 
-    public function resolve(string $handler): RuleAnalyzer
+    public function classFor(string $handler): string
     {
         if (! $this->has($handler)) {
             throw new InvalidArgumentException("Неизвестный обработчик правила: {$handler}");
         }
 
-        return $this->container->make($this->handlers[$handler]);
+        return $this->handlers[$handler];
+    }
+
+    public function resolve(string $handler): RuleAnalyzer
+    {
+        return $this->container->make($this->classFor($handler));
     }
 }

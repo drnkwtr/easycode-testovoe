@@ -37,6 +37,20 @@ final readonly class StoreRuleDTO implements MappableInterface, RequestDTOInterf
         );
     }
 
+    public function withConfig(array $config): self
+    {
+        return new self(
+            code: $this->code,
+            name: $this->name,
+            handler: $this->handler,
+            severity: $this->severity,
+            description: $this->description,
+            isEnabled: $this->isEnabled,
+            config: $config,
+            sortOrder: $this->sortOrder,
+        );
+    }
+
     public function map(): array
     {
         return [
