@@ -26,3 +26,4 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /storage/api-docs/api-docs.json
+composer.lock

@@ -7,12 +7,12 @@ use App\Models\User;
 return [
 
     'defaults' => [
-        'guard' => 'api',
+        'guard' => 'web',
     ],
 
     'guards' => [
-        'api' => [
-            'driver' => 'easycode.jwt',
+        'web' => [
+            'driver' => 'session',
             'provider' => 'users',
         ],
     ],
