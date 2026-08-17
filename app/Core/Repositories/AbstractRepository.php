@@ -22,4 +22,14 @@ abstract class AbstractRepository
             )
         );
     }
+
+    public function updateOrCreate(array $attributes, MappableInterface|array $dto = []): ModelDTOInterface
+    {
+        return $this->toDto(
+            $this->query()->updateOrCreate(
+                $attributes,
+                $dto instanceof MappableInterface ? $dto->map() : $dto
+            )
+        );
+    }
 }
