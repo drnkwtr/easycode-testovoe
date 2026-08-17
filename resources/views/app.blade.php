@@ -7,7 +7,7 @@
 
         <title>{{ config('app.name') }} — тестовое задание</title>
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/js/app.ts'])
     </head>
     <body>
         <div id="app"></div>
