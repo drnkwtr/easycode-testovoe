@@ -38,6 +38,9 @@ fresh:
 seed:
 	$(EXEC_APP) php artisan db:seed --force
 
+analyze:
+	$(EXEC_APP) php artisan analysis:run
+
 swagger:
 	$(EXEC_APP) php artisan l5-swagger:generate
 
@@ -81,6 +84,6 @@ stan:
 check: pint-test stan test
 
 .PHONY: build up down restart setup install \
-        migrate fresh seed swagger optimize tinker exec logs \
+        migrate fresh seed analyze swagger optimize tinker exec logs \
         front-build front-install front-dev \
         test pint pint-test stan check

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Types\DialogOutcomeType;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -27,6 +28,15 @@ class Dialog extends Model
         'last_message_at' => 'datetime',
         'analyzed_at' => 'datetime',
     ];
+
+    public function scopeVisibleTo(Builder $query, ?User $user): Builder
+    {
+        if (!$user || ! $user->isManager()) {
+            return $query;
+        }
+
+        return $query->where('manager_id', $user->getKey());
+    }
 
     public function manager(): BelongsTo
     {

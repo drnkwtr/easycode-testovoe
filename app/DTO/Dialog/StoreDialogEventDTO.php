@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DTO\Dialog;
 
 use App\Core\Repositories\MappableInterface;
+use App\Types\EventMessageRoleType;
 use App\Types\EventSeverityType;
 use Carbon\Carbon;
 
@@ -19,7 +20,16 @@ final readonly class StoreDialogEventDTO implements MappableInterface
         public Carbon $detectedAt,
         public ?int $analysisRuleId = null,
         public array $details = [],
+        public array $messageRoles = [],
     ) {
+    }
+
+    public function messagesPivot(): array
+    {
+        return array_map(
+            static fn (EventMessageRoleType $role): array => ['role' => $role->value],
+            $this->messageRoles,
+        );
     }
 
     public function map(): array

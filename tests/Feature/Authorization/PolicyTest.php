@@ -30,7 +30,7 @@ class PolicyTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed();
+        $this->seedUsers();
 
         $this->admin = $this->user('admin@easycode.test');
         $this->manager = $this->user('ivanov@easycode.test');

@@ -21,4 +21,11 @@ class UserRepository extends AbstractRepository
     {
         return UserDTO::fromModel($model);
     }
+
+    public function getByEmail(string $email): UserDTO
+    {
+        return $this->toDto(
+            $this->query()->where('email', $email)->firstOrFail()
+        );
+    }
 }

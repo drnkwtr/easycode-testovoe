@@ -16,6 +16,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             UserSeeder::class,
+            ClientSeeder::class,
+            AnalysisRuleSeeder::class,
+            DialogSeeder::class,
         ]);
     }
 }

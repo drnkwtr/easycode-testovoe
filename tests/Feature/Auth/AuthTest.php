@@ -15,7 +15,7 @@ class AuthTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed();
+        $this->seedUsers();
     }
 
     public function test_login_authenticates_user_and_returns_profile(): void

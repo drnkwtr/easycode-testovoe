@@ -23,11 +23,6 @@ class AnalysisRuleRepository extends AbstractRepository
         return RuleDTO::fromModel($model);
     }
 
-    public function index(): Collection
-    {
-        return $this->query()->get()->map([$this, 'toDto']);
-    }
-
     public function enabled(): Collection
     {
         return $this->query()->where('is_enabled', true)->get()->map([$this, 'toDto']);

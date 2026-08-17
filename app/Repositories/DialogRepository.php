@@ -7,16 +7,23 @@ namespace App\Repositories;
 use App\Core\Repositories\AbstractRepository;
 use App\DTO\Dialog\DialogDTO;
 use App\Models\Dialog;
-use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 
 class DialogRepository extends AbstractRepository
 {
-    public function query(): Builder
+    public function query(bool $rawQuery = false): Builder
     {
-        return Dialog::query();
+        $query = Dialog::query();
+
+        if ($rawQuery) {
+            return $query;
+        }
+
+        return $query->visibleTo(Auth::user())->orderByDesc('last_message_at');
     }
 
     public function toDto(Model $model): DialogDTO
@@ -24,29 +31,13 @@ class DialogRepository extends AbstractRepository
         return DialogDTO::fromModel($model);
     }
 
-    public function queryFor(User $user): Builder
+    public function ids(): Collection
     {
-        return $this->query()->when(
-            $user->isManager(),
-            fn (Builder $query) => $query->where('manager_id', $user->getKey()),
-        );
+        return $this->query(rawQuery: true)->orderBy('id')->pluck('id');
     }
 
-    public function indexFor(User $user): Collection
+    public function markAnalyzed(int $id, Carbon $analyzedAt): void
     {
-        return $this->queryFor($user)
-            ->with(['manager', 'client', 'events'])
-            ->orderByDesc('last_message_at')
-            ->get()
-            ->map([$this, 'toDto']);
-    }
-
-    public function showFor(User $user, int $id): DialogDTO
-    {
-        return $this->toDto(
-            $this->queryFor($user)
-                ->with(['manager', 'client', 'messages', 'events.messages'])
-                ->findOrFail($id)
-        );
+        $this->query(rawQuery: true)->whereKey($id)->update(['analyzed_at' => $analyzedAt]);
     }
 }

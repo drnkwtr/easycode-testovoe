@@ -21,4 +21,11 @@ class ClientRepository extends AbstractRepository
     {
         return ClientDTO::fromModel($model);
     }
+
+    public function getByName(string $name): ClientDTO
+    {
+        return $this->toDto(
+            $this->query()->where('name', $name)->firstOrFail()
+        );
+    }
 }
