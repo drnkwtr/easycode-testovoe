@@ -12,8 +12,7 @@ final readonly class LoginDTO implements RequestDTOInterface
     public function __construct(
         public string $email,
         public string $password,
-    ) {
-    }
+    ) {}
 
     public static function fromRequest(Request $request): self
     {

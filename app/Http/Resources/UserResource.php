@@ -29,5 +29,4 @@ use OpenApi\Attributes as OA;
     ],
     type: 'object',
 )]
-class UserResource extends AbstractResource {
-}
+class UserResource extends AbstractResource {}

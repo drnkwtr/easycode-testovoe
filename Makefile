@@ -75,9 +75,12 @@ pint:
 pint-test:
 	$(EXEC_APP) ./vendor/bin/pint --test
 
-check: pint-test test
+stan:
+	$(EXEC_APP) ./vendor/bin/phpstan analyse --memory-limit=512M
+
+check: pint-test stan test
 
 .PHONY: build up down restart setup install \
         migrate fresh seed swagger optimize tinker exec logs \
         front-build front-install front-dev \
-        test pint pint-test check
+        test pint pint-test stan check
